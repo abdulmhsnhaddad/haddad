@@ -1,108 +1,2114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>dmitry</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdulmhsn Haddad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #030712;
+      --card-bg: rgba(11, 18, 34, 0.78);
+      --panel-bg: rgba(15, 23, 42, 0.68);
+      --accent: #38bdf8;
+      --accent-secondary: #6366f1;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --error: #f87171;
+      --border-subtle: rgba(56, 189, 248, 0.22);
+    }
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #0f172a;
-            color: #f8fafc;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
 
-        .card {
-            background-color: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 16px;
-            padding: 36px 28px;
-            width: 100%;
-            max-width: 380px;
-            text-align: center;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-        }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #0f172a 0%, #030712 65%, #010309 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-        .badge {
-            display: inline-block;
-            background-color: rgba(56, 189, 248, 0.15);
-            color: #38bdf8;
-            font-size: 13px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            margin-bottom: 16px;
-        }
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
 
-        h1 {
-            font-size: 26px;
-            margin-bottom: 10px;
-        }
+    .ambient-light-1 {
+      position: fixed;
+      top: -10%;
+      right: 10%;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.14), transparent 70%);
+      border-radius: 50%;
+      filter: blur(45px);
+      z-index: -2;
+      pointer-events: none;
+    }
 
-        p {
-            color: #cbd5e1;
-            font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 22px;
-        }
+    .ambient-light-2 {
+      position: fixed;
+      bottom: -10%;
+      left: 10%;
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.14), transparent 70%);
+      border-radius: 50%;
+      filter: blur(45px);
+      z-index: -2;
+      pointer-events: none;
+    }
 
-        .face {
-            font-size: 20px;
-            color: #94a3b8;
-            margin-bottom: 22px;
-            letter-spacing: 2px;
-        }
+    .top-bar {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 30;
+    }
 
-        button {
-            background-color: #38bdf8;
-            color: #0f172a;
-            border: none;
-            border-radius: 10px;
-            padding: 11px 20px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.15s ease, background-color 0.2s ease;
-        }
+    .lang-btn {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+    }
 
-        button:hover {
-            background-color: #7dd3fc;
-            transform: translateY(-1px);
-        }
-    </style>
+    .lang-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+    }
+
+    .card-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      padding: 1.5px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.5), rgba(99, 102, 241, 0.22), rgba(56, 189, 248, 0.45));
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), 0 0 35px rgba(56, 189, 248, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 22.5px;
+      padding: 40px 28px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo-badge {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.15));
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.22);
+      transform: rotate(-3deg);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .logo-badge {
+      transform: rotate(0deg) scale(1.05);
+    }
+
+    h1 {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: clamp(1.02rem, 3.3vw, 1.38rem);
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: -0.2px;
+      margin-bottom: 8px;
+      background: linear-gradient(to left, #ffffff, #bae6fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .input-group {
+      text-align: right;
+      margin-bottom: 18px;
+    }
+
+    [dir="ltr"] .input-group {
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: #cbd5e1;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    input[type="file"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(71, 85, 105, 0.6);
+      background: rgba(7, 12, 24, 0.85);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+      background: rgba(10, 17, 34, 0.95);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      left: 12px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.15rem;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s;
+    }
+
+    [dir="ltr"] .toggle-pass {
+      left: auto;
+      right: 12px;
+    }
+
+    .toggle-pass:hover {
+      color: var(--accent);
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember-row input {
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #ffffff;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px -4px rgba(56, 189, 248, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -4px rgba(56, 189, 248, 0.62);
+      filter: brightness(1.06);
+    }
+
+    .error {
+      color: var(--error);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 14px;
+      min-height: 22px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    .status-bar {
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(11, 18, 34, 0.72);
+      backdrop-filter: blur(12px);
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 5px;
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    #main-app {
+      display: none;
+      width: 100%;
+      max-width: 1240px;
+      min-height: 86vh;
+      margin-top: 32px;
+      background: var(--card-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 86vh;
+      flex-direction: row;
+    }
+
+    [dir="ltr"] .app-shell {
+      flex-direction: row-reverse;
+    }
+
+    .app-content {
+      flex: 1;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .right-taskbar {
+      width: 280px;
+      flex-shrink: 0;
+      background: rgba(7, 12, 24, 0.82);
+      border-right: 1px solid var(--border-subtle);
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    [dir="ltr"] .right-taskbar {
+      border-right: none;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .taskbar-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .taskbar-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(99, 102, 241, 0.22));
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .taskbar-user h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .role-pill {
+      display: inline-block;
+      font-size: 0.73rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-top: 3px;
+    }
+
+    .taskbar-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding-right: 6px;
+    }
+
+    [dir="ltr"] .taskbar-label {
+      padding-right: 0;
+      padding-left: 6px;
+    }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-item {
+      padding: 11px 14px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .task-item:hover,
+    .task-item.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    .logout-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(248, 113, 113, 0.12);
+      color: #fca5a5;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: rgba(248, 113, 113, 0.26);
+      color: #fff;
+    }
+
+    .hero-box {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.78), rgba(30, 41, 59, 0.45));
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .hero-box h2 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .hero-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--panel-bg);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 16px;
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .stat-card.clickable {
+      cursor: pointer;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(20, 31, 56, 0.78);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.55;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .attachment-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .attachment-img {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .link-chip:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .vis-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    .vis-all {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+    }
+
+    .vis-admins {
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+    }
+
+    .vis-superadmin {
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+    }
+
+    .panel-box {
+      background: var(--panel-bg);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .panel-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .breadcrumb-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(7, 12, 24, 0.68);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .crumb-link {
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .crumb-link:hover {
+      text-decoration: underline;
+    }
+
+    .crumb-sep {
+      color: var(--text-muted);
+    }
+
+    .folder-topic-banner {
+      background: rgba(56, 189, 248, 0.08);
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    [dir="ltr"] .folder-topic-banner {
+      border-right: none;
+      border-left: 4px solid var(--accent);
+    }
+
+    .folder-topic-banner h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .folder-topic-banner p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .users-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .users-table th,
+    .users-table td {
+      padding: 12px 14px;
+      text-align: right;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    [dir="ltr"] .users-table th,
+    [dir="ltr"] .users-table td {
+      text-align: left;
+    }
+
+    .users-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-super {
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+    }
+
+    .badge-admin {
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+    }
+
+    .badge-limited {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--accent);
+      color: #030712;
+    }
+
+    .edit-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .edit-btn:hover {
+      background: rgba(56, 189, 248, 0.28);
+      color: #fff;
+    }
+
+    .danger-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(248, 113, 113, 0.12);
+      color: #fca5a5;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .danger-btn:hover {
+      background: rgba(248, 113, 113, 0.28);
+      color: #fff;
+    }
+
+    .inline-form {
+      display: none;
+      background: rgba(7, 12, 24, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+      gap: 14px;
+      flex-direction: column;
+    }
+
+    .inline-form.open {
+      display: flex;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      border: 1px dashed rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+    }
+
+    .page-view {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .page-view.active {
+      display: flex;
+    }
+
+    @media (max-width: 880px) {
+      .app-shell,
+      [dir="ltr"] .app-shell {
+        flex-direction: column;
+      }
+      .right-taskbar,
+      [dir="ltr"] .right-taskbar {
+        width: 100%;
+        border-right: none;
+        border-left: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+    }
+  </style>
 </head>
 <body>
+
+  <canvas id="bg-canvas"></canvas>
+  <div class="ambient-light-1"></div>
+  <div class="ambient-light-2"></div>
+
+  <div class="top-bar">
+    <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">English</button>
+  </div>
+
+  <div class="card-wrapper" id="login-wrapper">
     <div class="card">
-        <div class="badge">my website</div>
-        <h1>Hello</h1>
-        <p id="message">my name is Haddad</p>
-        <div class="face">-_-</div>
-        <button id="toggleBtn">Change status</button>
+      <div class="logo-badge">H</div>
+      <h1 id="title-text">مرحباً بك في موقع عبدالمحسن حداد الرقمي</h1>
+      <p class="subtitle" id="subtitle-text">يرجى إدخال بيانات الدخول للمتابعة</p>
+
+      <form id="login-form">
+        <div class="input-group">
+          <label for="username" id="user-label">اسم المستخدم</label>
+          <div class="input-wrapper">
+            <input type="text" id="username" placeholder="أدخل اسم المستخدم" required />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="password" id="pass-label">كلمة المرور</label>
+          <div class="input-wrapper">
+            <input type="password" id="password" placeholder="••••••••" required />
+            <button type="button" class="toggle-pass" onclick="togglePassword()" title="إظهار/إخفاء">👁️</button>
+          </div>
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" id="remember-me" />
+          <span id="remember-text">تذكرني على هذا الجهاز</span>
+        </label>
+
+        <button type="submit" class="submit-btn" id="submit-btn">دخول</button>
+        <div class="error" id="error-msg"></div>
+      </form>
     </div>
+  </div>
 
-    <script>
-        const btn = document.getElementById("toggleBtn");
-        const msg = document.getElementById("message");
-        let toggled = false;
+  <div class="status-bar" id="status-bar">
+    <span><span class="dot"></span> System Online</span>
+    <span>|</span>
+    <span id="live-clock">--:--:--</span>
+  </div>
 
-        btn.addEventListener("click", () => {
-            toggled = !toggled;
-            if (toggled) {
-                msg.textContent = "ما قلت لك اضغط على الزر";
-                btn.textContent = "Reset";
-            } else {
-                msg.textContent = "my name is Haddad";
-                btn.textContent = "Change status";
-            }
+  <div id="main-app">
+    <div class="app-shell">
+      <main class="app-content">
+        <section class="hero-box">
+          <div>
+            <h2 id="hero-welcome">مرحباً بك</h2>
+            <p id="hero-sub">الصفحة الرئيسية لموقع عبدالمحسن حداد الرقمي</p>
+          </div>
+          <div class="status-bar" style="margin-top: 0;">
+            <span><span class="dot"></span> Online</span>
+            <span>|</span>
+            <span id="app-clock">--:--:--</span>
+          </div>
+        </section>
+
+        <div id="home-view" class="page-view active">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label" id="lbl-current-user">المستخدم الحالي</div>
+              <div class="stat-value" id="card-username">-</div>
+              <div class="stat-sub" id="card-role">-</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" id="lbl-avail-sections">الأقسام المتاحة</div>
+              <div class="stat-value" id="card-sections-count">0</div>
+              <div class="stat-sub" id="lbl-click-section">اضغط على أي قسم لفتحه</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" id="lbl-users-card">المستخدمون</div>
+              <div class="stat-value" id="card-users-count">3</div>
+              <div class="stat-sub" id="lbl-users-sub">حسابات معرفة في النظام</div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-title">
+              <span id="home-sections-title">الأقسام</span>
+              <button class="action-btn admin-only" id="home-create-sec-btn" onclick="openRootCreateForm()">+ إنشاء قسم</button>
+            </div>
+            <div id="home-sections-list"></div>
+          </div>
+        </div>
+
+        <div id="sections-view" class="page-view">
+          <div class="panel-box">
+            <div class="panel-title">
+              <span id="drive-header-title">الأقسام</span>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="action-btn admin-only" id="create-item-btn" onclick="openCreateForm()">+ إنشاء قسم</button>
+              </div>
+            </div>
+
+            <div class="breadcrumb-bar" id="drive-breadcrumb"></div>
+
+            <div id="current-folder-banner"></div>
+
+            <form id="new-section-form" class="inline-form" onsubmit="submitDriveForm(event)">
+              <input type="hidden" id="edit-item-id" value="" />
+              <div class="form-row">
+                <div>
+                  <label id="item-title-label">عنوان القسم</label>
+                  <input type="text" id="section-title" placeholder="اكتب العنوان هنا" required />
+                </div>
+                <div id="item-type-group" style="display:none;">
+                  <label id="item-type-label">نوع العنصر</label>
+                  <select id="item-type" onchange="toggleAttachmentInputs()">
+                    <option value="folder" id="opt-type-folder">مجلد فرعي</option>
+                    <option value="note" id="opt-type-note">موضوع / ملاحظة</option>
+                    <option value="link" id="opt-type-link">رابط خارجي</option>
+                    <option value="file" id="opt-type-file">ملف / صورة</option>
+                  </select>
+                </div>
+                <div id="item-visibility-group">
+                  <label id="item-vis-label">من يستطيع رؤية هذا القسم؟</label>
+                  <select id="section-visibility">
+                    <option value="all" id="opt-vis-all">الجميع (All Users)</option>
+                    <option value="admins" id="opt-vis-admins">المشرفون فقط (Dmitry & admin)</option>
+                    <option value="superadmin" id="opt-vis-super">المدير العام فقط (Dmitry)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="link-input-group" style="display:none;">
+                <label id="link-url-label">الرابط (URL)</label>
+                <input type="url" id="item-link-url" placeholder="https://example.com" />
+              </div>
+
+              <div id="file-input-group" style="display:none;">
+                <label id="file-upload-label">اختر ملفاً أو صورة</label>
+                <input type="file" id="item-file-input" onchange="handleFileSelection(event)" />
+                <div id="selected-file-info" style="font-size:0.82rem; color:var(--accent); margin-top:6px;"></div>
+              </div>
+
+              <div>
+                <label id="item-desc-label">موضوع / وصف القسم</label>
+                <textarea id="section-desc" rows="3" placeholder="اكتب موضوع القسم أو محتواه هنا..." required></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="danger-btn" id="cancel-item-btn" onclick="closeDriveForm()">إلغاء</button>
+                <button type="submit" class="action-btn" id="save-item-btn">حفظ</button>
+              </div>
+            </form>
+
+            <div id="all-sections-list"></div>
+          </div>
+        </div>
+
+        <div id="users-view" class="page-view">
+          <div class="panel-box">
+            <div class="panel-title">
+              <span id="users-panel-title">إدارة المستخدمين</span>
+              <button class="action-btn superadmin-only" id="create-user-btn" onclick="toggleForm('new-user-form')">+ إنشاء مستخدم</button>
+            </div>
+
+            <form id="new-user-form" class="inline-form" onsubmit="createNewUser(event)">
+              <div class="form-row">
+                <div>
+                  <label id="new-user-lbl">اسم المستخدم</label>
+                  <input type="text" id="new-username" placeholder="اسم المستخدم" required />
+                </div>
+                <div>
+                  <label id="new-pass-lbl">كلمة المرور</label>
+                  <input type="password" id="new-userpass" placeholder="كلمة المرور" required />
+                </div>
+                <div>
+                  <label id="new-role-lbl">الرتبة</label>
+                  <select id="new-userrole">
+                    <option value="admin">admin</option>
+                    <option value="tetcher">tetcher</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="danger-btn" onclick="toggleForm('new-user-form')">إلغاء</button>
+                <button type="submit" class="action-btn">حفظ المستخدم</button>
+              </div>
+            </form>
+
+            <table class="users-table">
+              <thead>
+                <tr>
+                  <th id="th-username">اسم المستخدم</th>
+                  <th id="th-role">الرتبة</th>
+                  <th id="th-action" class="superadmin-only">إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="settings-view" class="page-view">
+          <div class="panel-box">
+            <div class="panel-title">
+              <span id="cloud-settings-title">المزامنة السحابية (Supabase)</span>
+            </div>
+            <p id="cloud-settings-desc" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
+              اختياري: أدخل بيانات مشروع Supabase لمزامنة الأقسام والمستخدمين عبر جميع الأجهزة، أو اتركها فارغة للعمل محلياً على المتصفح.
+            </p>
+            <div class="form-row" style="margin-bottom: 14px;">
+              <div>
+                <label>Supabase Project URL</label>
+                <input type="url" id="sb-url" placeholder="https://xxxx.supabase.co" />
+              </div>
+              <div>
+                <label>Supabase Anon Key</label>
+                <input type="password" id="sb-key" placeholder="eyJhbGciOi..." />
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 22px;">
+              <button class="action-btn" id="save-cloud-btn" onclick="saveCloudConfig()">حفظ الربط السحابي</button>
+              <button class="action-btn" id="sync-now-btn" onclick="syncFromCloud(true)">مزامنة الآن</button>
+            </div>
+
+            <div class="panel-title" style="margin-bottom: 10px;">
+              <span id="local-data-title">إعدادات المتصفح</span>
+            </div>
+            <button class="danger-btn" id="reset-local-btn" onclick="resetLocalData()">إعادة ضبط البيانات المحفوظة</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="right-taskbar">
+        <div>
+          <div class="taskbar-user">
+            <div class="taskbar-avatar">H</div>
+            <div>
+              <h3 id="sidebar-username">User</h3>
+              <span class="role-pill" id="sidebar-role">Role</span>
+            </div>
+          </div>
+
+          <div class="taskbar-label" id="taskbar-heading">شريط المهام</div>
+          <ul class="task-list">
+            <li class="task-item active" id="nav-home" onclick="switchView('home-view', this)">🏠 الصفحة الرئيسية</li>
+            <li class="task-item" id="nav-sections" onclick="goToRootSections(this)">📂 الأقسام</li>
+            <li class="task-item admin-only" id="nav-users" onclick="switchView('users-view', this)">👥 المستخدمون</li>
+            <li class="task-item superadmin-only" id="nav-settings" onclick="switchView('settings-view', this)">⚙️ الإعدادات</li>
+          </ul>
+        </div>
+
+        <button class="logout-btn" id="logout-btn" onclick="logout()">تسجيل خروج</button>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    let USERS = {};
+    let DRIVE_TREE = [];
+    let currentPath = [];
+    let currentUserRole = "";
+    let currentLang = "ar";
+    let pendingFileData = null;
+
+    const I18N = {
+      ar: {
+        langBtn: "English",
+        loginTitle: "مرحباً بك في موقع عبدالمحسن حداد الرقمي",
+        loginSub: "يرجى إدخال بيانات الدخول للمتابعة",
+        userLabel: "اسم المستخدم",
+        userPh: "أدخل اسم المستخدم",
+        passLabel: "كلمة المرور",
+        rememberText: "تذكرني على هذا الجهاز",
+        submitBtn: "دخول",
+        loginErr: "بيانات الدخول غير صحيحة، حاول مرة أخرى.",
+        heroSub: "الصفحة الرئيسية لموقع عبدالمحسن حداد الرقمي",
+        currUser: "المستخدم الحالي",
+        availSec: "الأقسام المتاحة",
+        clickSec: "اضغط على أي قسم لفتحه",
+        usersCard: "المستخدمون",
+        usersSub: "حسابات معرفة في النظام",
+        sectionsTitle: "الأقسام",
+        createSec: "+ إنشاء قسم",
+        createBranch: "+ إضافة عنصر",
+        secTitleLbl: "عنوان القسم",
+        branchTitleLbl: "العنوان",
+        secDescLbl: "موضوع / وصف القسم",
+        branchDescLbl: "المحتوى / التفاصيل",
+        typeLbl: "نوع العنصر",
+        visLbl: "من يستطيع رؤية هذا القسم؟",
+        visAll: "الجميع (All Users)",
+        visAdmins: "المشرفون فقط (Dmitry & admin)",
+        visSuper: "المدير العام فقط (Dmitry)",
+        linkLbl: "الرابط (URL)",
+        fileLbl: "اختر ملفاً أو صورة",
+        cancelBtn: "إلغاء",
+        saveBtn: "حفظ",
+        editBtn: "تعديل",
+        delBtn: "حذف",
+        emptySec: "لا توجد أقسام متاحة حالياً.",
+        emptyBranch: "هذا القسم فارغ حالياً.",
+        rootCrumb: "الأقسام الرئيسية",
+        usersTitle: "إدارة المستخدمين",
+        createUser: "+ إنشاء مستخدم",
+        newUserLbl: "اسم المستخدم",
+        newPassLbl: "كلمة المرور",
+        newRoleLbl: "الرتبة",
+        thUser: "اسم المستخدم",
+        thRole: "الرتبة",
+        thAction: "إجراء",
+        defaultUserLbl: "أساسي",
+        cloudTitle: "المزامنة السحابية (Supabase)",
+        cloudDesc: "اختياري: أدخل بيانات مشروع Supabase لمزامنة الأقسام والمستخدمين عبر جميع الأجهزة، أو اتركها فارغة للعمل محلياً على المتصفح.",
+        saveCloud: "حفظ الربط السحابي",
+        syncNow: "مزامنة الآن",
+        localTitle: "إعدادات المتصفح",
+        resetLocal: "إعادة ضبط البيانات المحفوظة",
+        taskbarHeading: "شريط المهام",
+        navHome: "🏠 الصفحة الرئيسية",
+        navSections: "📂 الأقسام",
+        navUsers: "👥 المستخدمون",
+        navSettings: "⚙️ الإعدادات",
+        logoutBtn: "تسجيل خروج",
+        badgeAll: "متاح للجميع",
+        badgeAdmins: "المشرفون فقط",
+        badgeSuper: "المدير العام فقط",
+        openLink: "فتح الرابط",
+        downloadFile: "تحميل الملف"
+      },
+      en: {
+        langBtn: "عربي",
+        loginTitle: "Welcome to Abdulmhsn Haddad's Digital Space",
+        loginSub: "Please enter your credentials to continue",
+        userLabel: "Username",
+        userPh: "Enter username",
+        passLabel: "Password",
+        rememberText: "Remember me",
+        submitBtn: "Sign In",
+        loginErr: "Invalid username or password.",
+        heroSub: "Main page of Abdulmhsn Haddad's Digital Website",
+        currUser: "Current User",
+        availSec: "Available Sections",
+        clickSec: "Click any section to open",
+        usersCard: "Users",
+        usersSub: "Accounts in system",
+        sectionsTitle: "Sections",
+        createSec: "+ Create Section",
+        createBranch: "+ Add Item",
+        secTitleLbl: "Section Title",
+        branchTitleLbl: "Title",
+        secDescLbl: "Section Topic / Description",
+        branchDescLbl: "Content / Details",
+        typeLbl: "Item Type",
+        visLbl: "Who can view this section?",
+        visAll: "All Users",
+        visAdmins: "Admins Only (Dmitry & admin)",
+        visSuper: "Superadmin Only (Dmitry)",
+        linkLbl: "Link URL",
+        fileLbl: "Choose a file or image",
+        cancelBtn: "Cancel",
+        saveBtn: "Save",
+        editBtn: "Edit",
+        delBtn: "Delete",
+        emptySec: "No sections available yet.",
+        emptyBranch: "This section is empty.",
+        rootCrumb: "Root Sections",
+        usersTitle: "User Management",
+        createUser: "+ Create User",
+        newUserLbl: "Username",
+        newPassLbl: "Password",
+        newRoleLbl: "Role",
+        thUser: "Username",
+        thRole: "Role",
+        thAction: "Action",
+        defaultUserLbl: "Default",
+        cloudTitle: "Cloud Sync (Supabase)",
+        cloudDesc: "Optional: enter Supabase credentials to sync across devices, or leave blank to use browser local storage.",
+        saveCloud: "Save Cloud Config",
+        syncNow: "Sync Now",
+        localTitle: "Browser Settings",
+        resetLocal: "Reset Saved Data",
+        taskbarHeading: "Taskbar",
+        navHome: "🏠 Home",
+        navSections: "📂 Sections",
+        navUsers: "👥 Users",
+        navSettings: "⚙️ Settings",
+        logoutBtn: "Logout",
+        badgeAll: "All Users",
+        badgeAdmins: "Admins Only",
+        badgeSuper: "Superadmin Only",
+        openLink: "Open Link",
+        downloadFile: "Download File"
+      }
+    };
+
+    function t(key) {
+      return I18N[currentLang][key] || key;
+    }
+
+    async function sha256(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function getCloudConfig() {
+      return JSON.parse(localStorage.getItem("haddad_supabase_cfg") || "null");
+    }
+
+    async function pushToCloud() {
+      const cfg = getCloudConfig();
+      if (!cfg || !cfg.url || !cfg.key) return;
+      const savedCustomUsers = JSON.parse(localStorage.getItem("haddad_custom_users") || "{}");
+      const payload = {
+        id: "haddad_site_state",
+        tree: DRIVE_TREE,
+        custom_users: savedCustomUsers,
+        updated_at: new Date().toISOString()
+      };
+      try {
+        await fetch(`${cfg.url.replace(/\/+$/, "")}/rest/v1/site_state`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": cfg.key,
+            "Authorization": `Bearer ${cfg.key}`,
+            "Prefer": "resolution=merge-duplicates"
+          },
+          body: JSON.stringify(payload)
         });
-    </script>
+      } catch (_) {}
+    }
+
+    async function syncFromCloud(showAlert = false) {
+      const cfg = getCloudConfig();
+      if (!cfg || !cfg.url || !cfg.key) {
+        if (showAlert) alert(currentLang === "ar" ? "يرجى حفظ بيانات Supabase أولاً." : "Please save Supabase config first.");
+        return;
+      }
+      try {
+        const res = await fetch(`${cfg.url.replace(/\/+$/, "")}/rest/v1/site_state?id=eq.haddad_site_state&select=*`, {
+          headers: {
+            "apikey": cfg.key,
+            "Authorization": `Bearer ${cfg.key}`
+          }
+        });
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0) {
+          if (Array.isArray(rows[0].tree)) {
+            DRIVE_TREE = rows[0].tree;
+            localStorage.setItem("haddad_drive_tree", JSON.stringify(DRIVE_TREE));
+          }
+          if (rows[0].custom_users) {
+            localStorage.setItem("haddad_custom_users", JSON.stringify(rows[0].custom_users));
+            await initUsers();
+          }
+          renderUsersTable();
+          renderAllViews();
+          applyPermissions(currentUserRole);
+          if (showAlert) alert(currentLang === "ar" ? "تمت المزامنة بنجاح." : "Synced successfully.");
+        }
+      } catch (_) {
+        if (showAlert) alert(currentLang === "ar" ? "تعذر الاتصال بـ Supabase." : "Could not connect to Supabase.");
+      }
+    }
+
+    function saveCloudConfig() {
+      const url = document.getElementById("sb-url").value.trim();
+      const key = document.getElementById("sb-key").value.trim();
+      localStorage.setItem("haddad_supabase_cfg", JSON.stringify({ url, key }));
+      pushToCloud();
+      alert(currentLang === "ar" ? "تم حفظ إعدادات الربط السحابي." : "Cloud settings saved.");
+    }
+
+    async function initUsers() {
+      const defaultUsers = {
+        "dmitry": {
+          username: "Dmitry",
+          passHash: await sha256("Haddad8341"),
+          role: "superadmin",
+          titleAr: "المدير العام",
+          titleEn: "Super Administrator",
+          isDefault: true
+        },
+        "admin": {
+          username: "admin",
+          passHash: await sha256("1404"),
+          role: "admin",
+          titleAr: "مشرف النظام",
+          titleEn: "System Admin",
+          isDefault: true
+        },
+        "tetcher": {
+          username: "tetcher",
+          passHash: await sha256("qps"),
+          role: "tetcher",
+          titleAr: "وصول محدود",
+          titleEn: "Limited Access",
+          isDefault: true
+        }
+      };
+
+      const savedCustomUsers = JSON.parse(localStorage.getItem("haddad_custom_users") || "{}");
+      USERS = { ...defaultUsers, ...savedCustomUsers };
+    }
+
+    function loadDriveTree() {
+      DRIVE_TREE = JSON.parse(localStorage.getItem("haddad_drive_tree") || "[]");
+    }
+
+    function saveDriveTree() {
+      localStorage.setItem("haddad_drive_tree", JSON.stringify(DRIVE_TREE));
+      pushToCloud();
+    }
+
+    function canViewNode(node) {
+      if (currentUserRole === "superadmin") return true;
+      if (currentUserRole === "admin") {
+        return node.visibility !== "superadmin";
+      }
+      return node.visibility === "all";
+    }
+
+    function getVisibilityBadge(vis) {
+      if (currentUserRole === "tetcher") return "";
+      if (vis === "superadmin") {
+        return `<span class="vis-tag vis-superadmin">${t("badgeSuper")}</span>`;
+      }
+      if (vis === "admins") {
+        return `<span class="vis-tag vis-admins">${t("badgeAdmins")}</span>`;
+      }
+      return `<span class="vis-tag vis-all">${t("badgeAll")}</span>`;
+    }
+
+    function getNodeByPath(pathIds) {
+      let list = DRIVE_TREE;
+      let current = null;
+      for (const id of pathIds) {
+        current = list.find(item => item.id === id);
+        if (!current) return null;
+        list = current.children || [];
+      }
+      return current;
+    }
+
+    function findNodeInList(list, targetId) {
+      for (const item of list) {
+        if (item.id === targetId) return item;
+        if (item.children && item.children.length) {
+          const found = findNodeInList(item.children, targetId);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function updateNodeInList(list, targetId, updater) {
+      for (const item of list) {
+        if (item.id === targetId) {
+          updater(item);
+          return true;
+        }
+        if (item.children && item.children.length) {
+          if (updateNodeInList(item.children, targetId, updater)) return true;
+        }
+      }
+      return false;
+    }
+
+    function deleteNodeFromList(list, targetId) {
+      const idx = list.findIndex(item => item.id === targetId);
+      if (idx !== -1) {
+        list.splice(idx, 1);
+        return true;
+      }
+      for (const item of list) {
+        if (item.children && item.children.length) {
+          if (deleteNodeFromList(item.children, targetId)) return true;
+        }
+      }
+      return false;
+    }
+
+    const loginWrapper = document.getElementById("login-wrapper");
+    const mainApp = document.getElementById("main-app");
+    const statusBar = document.getElementById("status-bar");
+    const errorMsg = document.getElementById("error-msg");
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      await initUsers();
+      loadDriveTree();
+      const cfg = getCloudConfig();
+      if (cfg) {
+        document.getElementById("sb-url").value = cfg.url || "";
+        document.getElementById("sb-key").value = cfg.key || "";
+        await syncFromCloud(false);
+      }
+      const savedUser = localStorage.getItem("haddad_current_user");
+      if (savedUser && USERS[savedUser]) {
+        showMainApp(USERS[savedUser]);
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+      initBackground();
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      if (!Object.keys(USERS).length) {
+        await initUsers();
+      }
+
+      const userInput = document.getElementById("username").value.trim().toLowerCase();
+      const passInput = document.getElementById("password").value;
+      const remember = document.getElementById("remember-me").checked;
+
+      const userRecord = USERS[userInput];
+
+      if (userRecord) {
+        const passHash = await sha256(passInput);
+        if (passHash === userRecord.passHash) {
+          errorMsg.textContent = "";
+          sessionStorage.setItem("active_user", userInput);
+          if (remember) {
+            localStorage.setItem("haddad_current_user", userInput);
+          }
+          showMainApp(userRecord);
+          return;
+        }
+      }
+
+      errorMsg.textContent = t("loginErr");
+      loginWrapper.classList.remove("shake");
+      void loginWrapper.offsetWidth;
+      loginWrapper.classList.add("shake");
+    });
+
+    function showMainApp(user) {
+      currentUserRole = user.role;
+      currentPath = [];
+      loginWrapper.style.display = "none";
+      statusBar.style.display = "none";
+      mainApp.style.display = "block";
+
+      document.getElementById("sidebar-username").textContent = user.username;
+      document.getElementById("sidebar-role").textContent = user.titleEn;
+      document.getElementById("hero-welcome").textContent = currentLang === "ar"
+        ? `أهلاً بك يا ${user.username}`
+        : `Welcome, ${user.username}`;
+      document.getElementById("card-username").textContent = user.username;
+      const roleTitle = currentLang === "ar" ? user.titleAr : user.titleEn;
+      document.getElementById("card-role").textContent = `${roleTitle} (${user.role})`;
+
+      renderUsersTable();
+      renderAllViews();
+      applyPermissions(user.role);
+    }
+
+    function applyPermissions(role) {
+      const superOnly = document.querySelectorAll(".superadmin-only");
+      const adminOnly = document.querySelectorAll(".admin-only");
+
+      superOnly.forEach(el => {
+        el.style.display = (role === "superadmin") ? "" : "none";
+      });
+
+      adminOnly.forEach(el => {
+        el.style.display = (role === "superadmin" || role === "admin") ? "" : "none";
+      });
+    }
+
+    function switchView(viewId, element) {
+      document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".task-item").forEach(item => item.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      if (element) element.classList.add("active");
+    }
+
+    function goToRootSections(element) {
+      currentPath = [];
+      closeDriveForm();
+      switchView("sections-view", element);
+      renderDriveView();
+      applyPermissions(currentUserRole);
+    }
+
+    function openSectionById(id) {
+      currentPath = [id];
+      closeDriveForm();
+      const sectionsTab = document.getElementById("nav-sections");
+      switchView("sections-view", sectionsTab);
+      renderDriveView();
+      applyPermissions(currentUserRole);
+    }
+
+    function enterSubFolder(id) {
+      currentPath.push(id);
+      closeDriveForm();
+      renderDriveView();
+      applyPermissions(currentUserRole);
+    }
+
+    function navigateBreadcrumb(index) {
+      if (index === -1) {
+        currentPath = [];
+      } else {
+        currentPath = currentPath.slice(0, index + 1);
+      }
+      closeDriveForm();
+      renderDriveView();
+      applyPermissions(currentUserRole);
+    }
+
+    function openRootCreateForm() {
+      currentPath = [];
+      const sectionsTab = document.getElementById("nav-sections");
+      switchView("sections-view", sectionsTab);
+      renderDriveView();
+      applyPermissions(currentUserRole);
+      openCreateForm();
+    }
+
+    function openCreateForm() {
+      document.getElementById("edit-item-id").value = "";
+      document.getElementById("new-section-form").reset();
+      pendingFileData = null;
+      document.getElementById("selected-file-info").textContent = "";
+      toggleAttachmentInputs();
+      document.getElementById("new-section-form").classList.add("open");
+    }
+
+    function openEditForm(e, id) {
+      e.stopPropagation();
+      const target = findNodeInList(DRIVE_TREE, id);
+      if (!target) return;
+
+      const sectionsTab = document.getElementById("nav-sections");
+      switchView("sections-view", sectionsTab);
+      renderDriveView();
+      applyPermissions(currentUserRole);
+
+      document.getElementById("edit-item-id").value = String(target.id);
+      document.getElementById("section-title").value = target.title || "";
+      document.getElementById("section-desc").value = target.desc || "";
+      document.getElementById("item-type").value = target.type || "folder";
+      document.getElementById("section-visibility").value = target.visibility || "all";
+      document.getElementById("item-link-url").value = target.linkUrl || "";
+      pendingFileData = target.fileData || null;
+      document.getElementById("selected-file-info").textContent = target.fileData ? target.fileData.name : "";
+
+      toggleAttachmentInputs();
+      document.getElementById("new-section-form").classList.add("open");
+    }
+
+    function closeDriveForm() {
+      document.getElementById("edit-item-id").value = "";
+      document.getElementById("new-section-form").reset();
+      pendingFileData = null;
+      document.getElementById("selected-file-info").textContent = "";
+      document.getElementById("new-section-form").classList.remove("open");
+    }
+
+    function toggleForm(formId) {
+      const form = document.getElementById(formId);
+      form.classList.toggle("open");
+    }
+
+    function toggleAttachmentInputs() {
+      const isRoot = currentPath.length === 0;
+      const type = isRoot ? "folder" : document.getElementById("item-type").value;
+      document.getElementById("link-input-group").style.display = (!isRoot && type === "link") ? "" : "none";
+      document.getElementById("file-input-group").style.display = (!isRoot && type === "file") ? "" : "none";
+    }
+
+    function handleFileSelection(e) {
+      const file = e.target.files[0];
+      if (!file) {
+        pendingFileData = null;
+        document.getElementById("selected-file-info").textContent = "";
+        return;
+      }
+      if (file.size > 1500000) {
+        alert(currentLang === "ar" ? "حجم الملف كبير (الحد الأقصى 1.5 ميجابايت)." : "File size exceeds 1.5MB.");
+        e.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        pendingFileData = {
+          name: file.name,
+          mime: file.type || "application/octet-stream",
+          dataUrl: ev.target.result
+        };
+        document.getElementById("selected-file-info").textContent = file.name;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitDriveForm(e) {
+      e.preventDefault();
+      const editIdRaw = document.getElementById("edit-item-id").value;
+      const title = document.getElementById("section-title").value.trim();
+      const desc = document.getElementById("section-desc").value.trim();
+      if (!title || !desc) return;
+
+      const isRoot = currentPath.length === 0;
+      const type = isRoot ? "folder" : document.getElementById("item-type").value;
+      const visibility = isRoot
+        ? document.getElementById("section-visibility").value
+        : (getNodeByPath(currentPath)?.visibility || "all");
+      const linkUrl = (!isRoot && type === "link") ? document.getElementById("item-link-url").value.trim() : "";
+      const fileData = (!isRoot && type === "file") ? pendingFileData : null;
+
+      if (editIdRaw) {
+        const editId = Number(editIdRaw);
+        updateNodeInList(DRIVE_TREE, editId, (node) => {
+          node.title = title;
+          node.desc = desc;
+          if (isRoot) {
+            node.visibility = visibility;
+          } else {
+            node.type = type;
+            node.linkUrl = linkUrl;
+            if (fileData) node.fileData = fileData;
+          }
+        });
+      } else {
+        const newNode = {
+          id: Date.now(),
+          title: title,
+          desc: desc,
+          type: type,
+          visibility: visibility,
+          linkUrl: linkUrl,
+          fileData: fileData,
+          children: []
+        };
+
+        if (isRoot) {
+          DRIVE_TREE.push(newNode);
+        } else {
+          const parentNode = getNodeByPath(currentPath);
+          if (parentNode) {
+            if (!parentNode.children) parentNode.children = [];
+            parentNode.children.push(newNode);
+          }
+        }
+      }
+
+      saveDriveTree();
+      closeDriveForm();
+      renderAllViews();
+      applyPermissions(currentUserRole);
+    }
+
+    function deleteDriveItem(e, id) {
+      e.stopPropagation();
+      deleteNodeFromList(DRIVE_TREE, id);
+      if (currentPath.includes(id)) {
+        const idx = currentPath.indexOf(id);
+        currentPath = currentPath.slice(0, idx);
+      }
+      saveDriveTree();
+      renderAllViews();
+      applyPermissions(currentUserRole);
+    }
+
+    function renderAttachmentHtml(item) {
+      let html = "";
+      if (item.type === "link" && item.linkUrl) {
+        html += `<a class="link-chip" href="${item.linkUrl}" target="_blank" rel="noopener noreferrer">🔗 ${t("openLink")}</a>`;
+      }
+      if (item.type === "file" && item.fileData) {
+        if (item.fileData.mime && item.fileData.mime.startsWith("image/")) {
+          html += `<img class="attachment-img" src="${item.fileData.dataUrl}" alt="${item.fileData.name}" />`;
+        }
+        html += `<a class="link-chip" href="${item.fileData.dataUrl}" download="${item.fileData.name}">📎 ${item.fileData.name}</a>`;
+      }
+      return html ? `<div class="attachment-box">${html}</div>` : "";
+    }
+
+    function renderAllViews() {
+      renderHomeSections();
+      renderDriveView();
+    }
+
+    function renderHomeSections() {
+      const homeList = document.getElementById("home-sections-list");
+      const visibleRootSections = DRIVE_TREE.filter(canViewNode);
+      document.getElementById("card-sections-count").textContent = visibleRootSections.length;
+
+      if (visibleRootSections.length === 0) {
+        homeList.innerHTML = `<div class="empty-state">${t("emptySec")}</div>`;
+        return;
+      }
+
+      homeList.innerHTML = `<div class="stats-grid">` + visibleRootSections.map(sec => `
+        <div class="stat-card clickable" onclick="openSectionById(${sec.id})">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div class="stat-value">📁 ${sec.title}</div>
+            <div class="card-actions admin-only">
+              <button class="edit-btn" onclick="openEditForm(event, ${sec.id})">${t("editBtn")}</button>
+              <button class="danger-btn" onclick="deleteDriveItem(event, ${sec.id})">${t("delBtn")}</button>
+            </div>
+          </div>
+          <div class="stat-sub">${sec.desc}</div>
+          ${getVisibilityBadge(sec.visibility)}
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    function renderDriveView() {
+      const breadcrumbEl = document.getElementById("drive-breadcrumb");
+      const bannerEl = document.getElementById("current-folder-banner");
+      const listEl = document.getElementById("all-sections-list");
+      const createBtn = document.getElementById("create-item-btn");
+      const titleLabel = document.getElementById("item-title-label");
+      const descLabel = document.getElementById("item-desc-label");
+      const typeGroup = document.getElementById("item-type-group");
+      const visGroup = document.getElementById("item-visibility-group");
+      const headerTitle = document.getElementById("drive-header-title");
+
+      let crumbHtml = `<span class="crumb-link" onclick="navigateBreadcrumb(-1)">📂 ${t("rootCrumb")}</span>`;
+      let tempList = DRIVE_TREE;
+      currentPath.forEach((id, idx) => {
+        const found = tempList.find(item => item.id === id);
+        if (found) {
+          crumbHtml += `<span class="crumb-sep">/</span><span class="crumb-link" onclick="navigateBreadcrumb(${idx})">${found.title}</span>`;
+          tempList = found.children || [];
+        }
+      });
+      breadcrumbEl.innerHTML = crumbHtml;
+
+      if (currentPath.length === 0) {
+        headerTitle.textContent = t("sectionsTitle");
+        createBtn.textContent = t("createSec");
+        titleLabel.textContent = t("secTitleLbl");
+        descLabel.textContent = t("secDescLbl");
+        typeGroup.style.display = "none";
+        visGroup.style.display = "";
+        bannerEl.innerHTML = "";
+
+        const visibleItems = DRIVE_TREE.filter(canViewNode);
+        if (visibleItems.length === 0) {
+          listEl.innerHTML = `<div class="empty-state">${t("emptySec")}</div>`;
+          return;
+        }
+
+        listEl.innerHTML = `<div class="stats-grid">` + visibleItems.map(sec => `
+          <div class="stat-card clickable" onclick="enterSubFolder(${sec.id})">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div class="stat-value">📁 ${sec.title}</div>
+              <div class="card-actions admin-only">
+                <button class="edit-btn" onclick="openEditForm(event, ${sec.id})">${t("editBtn")}</button>
+                <button class="danger-btn" onclick="deleteDriveItem(event, ${sec.id})">${t("delBtn")}</button>
+              </div>
+            </div>
+            <div class="stat-sub">${sec.desc}</div>
+            ${getVisibilityBadge(sec.visibility)}
+          </div>
+        `).join("") + `</div>`;
+      } else {
+        const currentFolder = getNodeByPath(currentPath);
+        if (!currentFolder || !canViewNode(currentFolder)) {
+          currentPath = [];
+          renderDriveView();
+          return;
+        }
+
+        headerTitle.textContent = currentFolder.title;
+        createBtn.textContent = t("createBranch");
+        titleLabel.textContent = t("branchTitleLbl");
+        descLabel.textContent = t("branchDescLbl");
+        typeGroup.style.display = "";
+        visGroup.style.display = "none";
+        toggleAttachmentInputs();
+
+        bannerEl.innerHTML = `
+          <div class="folder-topic-banner">
+            <h3>${currentFolder.title}</h3>
+            <p>${currentFolder.desc}</p>
+          </div>
+        `;
+
+        const children = currentFolder.children || [];
+        if (children.length === 0) {
+          listEl.innerHTML = `<div class="empty-state">${t("emptyBranch")}</div>`;
+          return;
+        }
+
+        listEl.innerHTML = `<div class="stats-grid">` + children.map(item => {
+          const isFolder = item.type === "folder";
+          const icon = isFolder ? "📁" : (item.type === "link" ? "🔗" : (item.type === "file" ? "📎" : "📄"));
+          const clickAttr = isFolder ? `onclick="enterSubFolder(${item.id})"` : "";
+          const cardClass = isFolder ? "stat-card clickable" : "stat-card";
+
+          return `
+            <div class="${cardClass}" ${clickAttr}>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div class="stat-value">${icon} ${item.title}</div>
+                <div class="card-actions admin-only">
+                  <button class="edit-btn" onclick="openEditForm(event, ${item.id})">${t("editBtn")}</button>
+                  <button class="danger-btn" onclick="deleteDriveItem(event, ${item.id})">${t("delBtn")}</button>
+                </div>
+              </div>
+              <div class="stat-sub">${item.desc}</div>
+              ${renderAttachmentHtml(item)}
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+    }
+
+    async function createNewUser(e) {
+      e.preventDefault();
+      const rawUsername = document.getElementById("new-username").value.trim();
+      const key = rawUsername.toLowerCase();
+      const password = document.getElementById("new-userpass").value;
+      const role = document.getElementById("new-userrole").value;
+
+      if (!rawUsername || USERS[key]) {
+        alert(currentLang === "ar" ? "اسم المستخدم موجود مسبقاً أو غير صالح." : "Username already exists or is invalid.");
+        return;
+      }
+
+      const newUserObj = {
+        username: rawUsername,
+        passHash: await sha256(password),
+        role: role,
+        titleAr: role === "admin" ? "مشرف النظام" : "وصول محدود",
+        titleEn: role === "admin" ? "System Admin" : "Limited Access",
+        isDefault: false
+      };
+
+      const savedCustomUsers = JSON.parse(localStorage.getItem("haddad_custom_users") || "{}");
+      savedCustomUsers[key] = newUserObj;
+      localStorage.setItem("haddad_custom_users", JSON.stringify(savedCustomUsers));
+      pushToCloud();
+
+      USERS[key] = newUserObj;
+      document.getElementById("new-user-form").reset();
+      toggleForm("new-user-form");
+      renderUsersTable();
+      applyPermissions(currentUserRole);
+    }
+
+    function deleteUser(key) {
+      if (!USERS[key] || USERS[key].isDefault) return;
+      const savedCustomUsers = JSON.parse(localStorage.getItem("haddad_custom_users") || "{}");
+      delete savedCustomUsers[key];
+      localStorage.setItem("haddad_custom_users", JSON.stringify(savedCustomUsers));
+      pushToCloud();
+      delete USERS[key];
+      renderUsersTable();
+      applyPermissions(currentUserRole);
+    }
+
+    function renderUsersTable() {
+      const tbody = document.getElementById("users-table-body");
+      tbody.innerHTML = "";
+      const keys = Object.keys(USERS);
+      document.getElementById("card-users-count").textContent = keys.length;
+
+      keys.forEach(key => {
+        const u = USERS[key];
+        let badgeClass = "badge-limited";
+        if (u.role === "superadmin") badgeClass = "badge-super";
+        else if (u.role === "admin") badgeClass = "badge-admin";
+
+        const actionCell = u.isDefault
+          ? `<span style="color: var(--text-muted); font-size: 0.8rem;">${t("defaultUserLbl")}</span>`
+          : `<button class="danger-btn" onclick="deleteUser('${key}')">${t("delBtn")}</button>`;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${u.username}</strong></td>
+          <td><span class="badge ${badgeClass}">${u.titleEn}</span></td>
+          <td class="superadmin-only">${actionCell}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function resetLocalData() {
+      localStorage.removeItem("haddad_custom_users");
+      localStorage.removeItem("haddad_drive_tree");
+      location.reload();
+    }
+
+    function logout() {
+      localStorage.removeItem("haddad_current_user");
+      sessionStorage.removeItem("active_user");
+      currentPath = [];
+      mainApp.style.display = "none";
+      loginWrapper.style.display = "block";
+      statusBar.style.display = "flex";
+      document.getElementById("login-form").reset();
+    }
+
+    function togglePassword() {
+      const passInput = document.getElementById("password");
+      passInput.type = passInput.type === "password" ? "text" : "password";
+    }
+
+    function updateClock() {
+      const now = new Date().toLocaleTimeString("en-GB");
+      const loginClock = document.getElementById("live-clock");
+      const appClock = document.getElementById("app-clock");
+      if (loginClock) loginClock.textContent = now;
+      if (appClock) appClock.textContent = now;
+    }
+
+    function applyLanguageTexts() {
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.documentElement.lang = currentLang;
+
+      document.getElementById("lang-toggle").textContent = t("langBtn");
+      document.getElementById("title-text").textContent = t("loginTitle");
+      document.getElementById("subtitle-text").textContent = t("loginSub");
+      document.getElementById("user-label").textContent = t("userLabel");
+      document.getElementById("username").placeholder = t("userPh");
+      document.getElementById("pass-label").textContent = t("passLabel");
+      document.getElementById("remember-text").textContent = t("rememberText");
+      document.getElementById("submit-btn").textContent = t("submitBtn");
+
+      document.getElementById("hero-sub").textContent = t("heroSub");
+      document.getElementById("lbl-current-user").textContent = t("currUser");
+      document.getElementById("lbl-avail-sections").textContent = t("availSec");
+      document.getElementById("lbl-click-section").textContent = t("clickSec");
+      document.getElementById("lbl-users-card").textContent = t("usersCard");
+      document.getElementById("lbl-users-sub").textContent = t("usersSub");
+      document.getElementById("home-sections-title").textContent = t("sectionsTitle");
+      document.getElementById("home-create-sec-btn").textContent = t("createSec");
+
+      document.getElementById("item-type-label").textContent = t("typeLbl");
+      document.getElementById("item-vis-label").textContent = t("visLbl");
+      document.getElementById("opt-vis-all").textContent = t("visAll");
+      document.getElementById("opt-vis-admins").textContent = t("visAdmins");
+      document.getElementById("opt-vis-super").textContent = t("visSuper");
+      document.getElementById("link-url-label").textContent = t("linkLbl");
+      document.getElementById("file-upload-label").textContent = t("fileLbl");
+      document.getElementById("cancel-item-btn").textContent = t("cancelBtn");
+      document.getElementById("save-item-btn").textContent = t("saveBtn");
+
+      document.getElementById("users-panel-title").textContent = t("usersTitle");
+      document.getElementById("create-user-btn").textContent = t("createUser");
+      document.getElementById("new-user-lbl").textContent = t("newUserLbl");
+      document.getElementById("new-pass-lbl").textContent = t("newPassLbl");
+      document.getElementById("new-role-lbl").textContent = t("newRoleLbl");
+      document.getElementById("th-username").textContent = t("thUser");
+      document.getElementById("th-role").textContent = t("thRole");
+      document.getElementById("th-action").textContent = t("thAction");
+
+      document.getElementById("cloud-settings-title").textContent = t("cloudTitle");
+      document.getElementById("cloud-settings-desc").textContent = t("cloudDesc");
+      document.getElementById("save-cloud-btn").textContent = t("saveCloud");
+      document.getElementById("sync-now-btn").textContent = t("syncNow");
+      document.getElementById("local-data-title").textContent = t("localTitle");
+      document.getElementById("reset-local-btn").textContent = t("resetLocal");
+
+      document.getElementById("taskbar-heading").textContent = t("taskbarHeading");
+      document.getElementById("nav-home").textContent = t("navHome");
+      document.getElementById("nav-sections").textContent = t("navSections");
+      document.getElementById("nav-users").textContent = t("navUsers");
+      document.getElementById("nav-settings").textContent = t("navSettings");
+      document.getElementById("logout-btn").textContent = t("logoutBtn");
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      errorMsg.textContent = "";
+      applyLanguageTexts();
+
+      const activeUserKey = sessionStorage.getItem("active_user") || localStorage.getItem("haddad_current_user");
+      if (activeUserKey && USERS[activeUserKey]) {
+        const u = USERS[activeUserKey];
+        document.getElementById("hero-welcome").textContent = currentLang === "ar"
+          ? `أهلاً بك يا ${u.username}`
+          : `Welcome, ${u.username}`;
+        const roleTitle = currentLang === "ar" ? u.titleAr : u.titleEn;
+        document.getElementById("card-role").textContent = `${roleTitle} (${u.role})`;
+      }
+
+      renderUsersTable();
+      renderAllViews();
+      applyPermissions(currentUserRole);
+    }
+
+    function initBackground() {
+      const canvas = document.getElementById("bg-canvas");
+      const ctx = canvas.getContext("2d");
+      let width, height, particles;
+      const mouse = { x: null, y: null, radius: 140 };
+
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener("mouseout", () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        createParticles();
+      }
+
+      function createParticles() {
+        const count = Math.min(Math.floor((width * height) / 14000), 95);
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: (Math.random() - 0.5) * 0.55,
+            size: Math.random() * 2 + 1
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(56, 189, 248, 0.55)";
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(56, 189, 248, ${0.16 * (1 - dist / 130)})`;
+              ctx.lineWidth = 0.8;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < mouse.radius) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(129, 140, 248, ${0.35 * (1 - dist / mouse.radius)})`;
+              ctx.lineWidth = 1;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      animate();
+    }
+  </script>
 </body>
 </html>
